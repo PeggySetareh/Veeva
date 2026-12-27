@@ -1,0 +1,27 @@
+# Build output
+target/
+*.class
+
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# macOS
+.DS_Store
+
+# VS Code / Eclipse
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Java upgrade tool files (rest of .github, e.g. workflows, stays tracked)
+.github/modernize/
