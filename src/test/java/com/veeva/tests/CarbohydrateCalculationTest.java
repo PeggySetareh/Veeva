@@ -1,5 +1,6 @@
 package com.veeva.tests;
 
+import com.veeva.utils.BMRFormula;
 import com.veeva.utils.CarbohydrateCalculator;
 import com.veeva.utils.CarbohydrateCalculator.GoalResult;
 import com.veeva.utils.JsonDataLoader;
@@ -7,6 +8,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 import static java.math.BigDecimal.valueOf;
@@ -35,7 +37,8 @@ public class CarbohydrateCalculationTest {
         var expected = JsonDataLoader.loadTable("/data/" + fixture + ".json");
 
         // Act
-        var results = calculator.BMRCalculate(age, "female", valueOf(heightCm), valueOf(weightKg), activity);
+        var results = calculator.Calculate(
+                age, "female", valueOf(heightCm), valueOf(weightKg), activity, BMRFormula.MIFFLIN_ST_JEOR, null);
 
         // Assert
         assertThat(CalculatorTable.format(results)).isEqualTo(expected);
@@ -47,9 +50,30 @@ public class CarbohydrateCalculationTest {
         var calculator = new CarbohydrateCalculator(RoundingMode.DOWN);
 
         // Act
-        var results = calculator.BMRCalculate(40, "female", valueOf(162), valueOf(57), "Light");
+        var results = calculator.Calculate(
+                40, "female", valueOf(162), valueOf(57), "Light", BMRFormula.MIFFLIN_ST_JEOR, null);
 
         // Assert
         assertThat(results.getFirst()).isEqualTo(new GoalResult("Weight Maintenance", 1679, 179, 246, 291, 335));
+    }
+
+    @Test
+    public void calculatesKatchMcArdleWithFractionalBodyFatPercentage() {
+        // 80 kg at 22.5% body fat gives 62 kg lean mass and a BMR of 1709.2 kcal.
+        var results = new CarbohydrateCalculator().Calculate(
+                40, "female", valueOf(162), valueOf(80), "Sedentary", BMRFormula.KATCH_MCARDLE, valueOf(22.5));
+
+        assertThat(results.getFirst()).isEqualTo(new GoalResult("Weight Maintenance", 2051, 219, 301, 356, 410));
+    }
+
+    @DataProvider
+    public Object[][] invalidBodyFatPercentages() {
+        return new Object[][] {{null}, {valueOf(-0.1)}, {valueOf(100.1)}};
+    }
+
+    @Test(dataProvider = "invalidBodyFatPercentages", expectedExceptions = IllegalArgumentException.class)
+    public void rejectsInvalidKatchMcArdleBodyFat(BigDecimal bodyFatPercentage) {
+        new CarbohydrateCalculator().Calculate(
+                40, "female", valueOf(162), valueOf(80), "Sedentary", BMRFormula.KATCH_MCARDLE, bodyFatPercentage);
     }
 }

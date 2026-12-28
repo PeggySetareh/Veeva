@@ -1,5 +1,6 @@
 package com.veeva.pages;
 
+import com.veeva.utils.BMRFormula;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,8 +13,6 @@ import java.time.Duration;
 import java.util.List;
 
 public class CarbohydrateCalculatorActions {
-
-    public enum BMRFormula { MIFFLIN_ST_JEOR, KATCH_MCARDLE }
 
     private final WebDriver driver;
     private final WebDriverWait wait;

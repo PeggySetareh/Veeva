@@ -8,7 +8,7 @@ import java.util.Objects;
 
 import static java.math.BigDecimal.valueOf;
 
-/** Mifflin-St Jeor test reference using observed calculator factors and offsets. */
+/** Test reference using observed calculator factors and offsets. */
 public final class CarbohydrateCalculator {
     private static final BigDecimal KCAL_PER_GRAM = new BigDecimal("3.75");
     private final RoundingMode rounding;
@@ -24,16 +24,13 @@ public final class CarbohydrateCalculator {
         this.rounding = Objects.requireNonNull(rounding);
     }
 
-    public List<GoalResult> BMRCalculate(int age, String gender, BigDecimal heightCm, BigDecimal weightKg, String activityLevel) {
-        int genderOffset = switch (gender.strip().toLowerCase(Locale.ROOT)) {
-            case "female" -> -161;
-            case "male" -> 5;
-            default -> throw new IllegalArgumentException("Unknown gender: " + gender);
+    /** Pass null for Mifflin-St Jeor or a body fat percentage (e.g. 22.5) for Katch-McArdle. */
+    public List<GoalResult> Calculate(int age, String gender, BigDecimal heightCm, BigDecimal weightKg,
+                                         String activityLevel, BMRFormula formula, BigDecimal bodyFatPercentage) {
+        BigDecimal bmr = switch (formula) {
+            case MIFFLIN_ST_JEOR -> mifflinStJeor(age, gender, heightCm, weightKg);
+            case KATCH_MCARDLE -> katchMcArdle(weightKg, bodyFatPercentage);
         };
-        BigDecimal bmr = weightKg.multiply(BigDecimal.TEN)
-                .add(heightCm.multiply(new BigDecimal("6.25")))
-                .subtract(valueOf(age).multiply(valueOf(5)))
-                .add(valueOf(genderOffset));
         BigDecimal maintenance = bmr.multiply(activityFactor(activityLevel));
 
         return List.of(
@@ -43,6 +40,27 @@ public final class CarbohydrateCalculator {
                 row("Gain 0.5 kg/week", maintenance.add(valueOf(500))),
                 row("Gain 1 kg/week", maintenance.add(valueOf(1000)))
         );
+    }
+
+    private static BigDecimal mifflinStJeor(int age, String gender, BigDecimal heightCm, BigDecimal weightKg) {
+        int genderOffset = switch (gender.strip().toLowerCase(Locale.ROOT)) {
+            case "female" -> -161;
+            case "male" -> 5;
+            default -> throw new IllegalArgumentException("Unknown gender: " + gender);
+        };
+        return weightKg.multiply(BigDecimal.TEN)
+                .add(heightCm.multiply(new BigDecimal("6.25")))
+                .subtract(valueOf(age).multiply(valueOf(5)))
+                .add(valueOf(genderOffset));
+    }
+
+    private static BigDecimal katchMcArdle(BigDecimal weightKg, BigDecimal bodyFatPercentage) {
+        if (bodyFatPercentage == null || bodyFatPercentage.signum() < 0
+                || bodyFatPercentage.compareTo(valueOf(100)) > 0) {
+            throw new IllegalArgumentException("Katch-McArdle requires a body fat percentage between 0 and 100");
+        }
+        BigDecimal leanMassKg = weightKg.multiply(BigDecimal.ONE.subtract(bodyFatPercentage.movePointLeft(2)));
+        return valueOf(370).add(new BigDecimal("21.6").multiply(leanMassKg));
     }
 
     private static BigDecimal activityFactor(String activityLevel) {
