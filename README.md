@@ -76,12 +76,20 @@ src/main/java/com/veeva/pages/
   CarbohydrateCalculatorActions.java      Browser interactions, waits and result extraction
 src/test/java/com/veeva/tests/
   BaseTest.java                           Starts and closes the browser
-  CarbohydrateCalculatorTest.java         The test case
+  CarbohydrateCalculatorMifflinStJeorTest.java         The test case
 ```
 
 ## Changing the test data
 
-The inputs and expected results are both in `CarbohydrateCalculatorTest.java`. If you change an input, update the expected table to match.
+The test in `CarbohydrateCalculatorMifflinStJeorTest.java` runs for both `"female"` and `"male"`. It uses the same age, gender, height, weight and activity for the form and the independent Mifflin-St Jeor calculation. `CalculatorTable` formats the five numeric rows for comparison with the website.
+
+```java
+var results = new CarbohydrateCalculator().BMRCalculate(40, "female", 162, 57, "Sedentary");
+```
+
+The helper uses exact decimal arithmetic until each final cell. The default is `RoundingMode.HALF_UP` because the exact tie rule is unconfirmed. Pass another mode to the constructor to change it. Activity factors, goal offsets and 3.75 kcal/g are observed testing assumptions.
+
+Run `mvn test -Dtest=CarbohydrateCalculationTest` for offline checks against fixed tables in `src/test/resources/data`. The Light, Moderate and Active fixtures follow the earlier browser observations for nine gram values that differed from the sample notes.
 
 ## Troubleshooting
 

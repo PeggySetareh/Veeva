@@ -7,10 +7,13 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 
 public class CarbohydrateCalculatorActions {
+
+    public enum BmrFormula { MIFFLIN_ST_JEOR, KATCH_MCARDLE }
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -55,6 +58,30 @@ public class CarbohydrateCalculatorActions {
 
     public void selectActivity(String activity) {
         new Select(driver.findElement(CarbohydrateCalculatorPage.ACTIVITY_DROPDOWN)).selectByVisibleText(activity);
+    }
+
+    public void selectBmrFormula(BmrFormula formula) {
+        By option = switch (formula) {
+            case MIFFLIN_ST_JEOR -> CarbohydrateCalculatorPage.MIFFLIN_ST_JEOR_OPTION;
+            case KATCH_MCARDLE -> CarbohydrateCalculatorPage.KATCH_MCARDLE_OPTION;
+        };
+        WebElement label = settingsControl(option);
+        label.click();
+        wait.until(ExpectedConditions.elementToBeSelected(label.findElement(CarbohydrateCalculatorPage.FORMULA_RADIO)));
+    }
+
+    /** Enter 22.5 for 22.5% body fat. */
+    public void enterBodyFatPercentage(double percentage) {
+        WebElement input = settingsControl(CarbohydrateCalculatorPage.BODY_FAT_PERCENTAGE_INPUT);
+        input.clear();
+        input.sendKeys(BigDecimal.valueOf(percentage).stripTrailingZeros().toPlainString());
+    }
+
+    private WebElement settingsControl(By locator) {
+        if (!driver.findElement(locator).isDisplayed()) {
+            driver.findElement(CarbohydrateCalculatorPage.SETTINGS_TOGGLE).click();
+        }
+        return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
     public void clickCalculate() {
