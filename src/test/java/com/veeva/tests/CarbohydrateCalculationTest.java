@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 import java.io.IOException;
 import java.math.RoundingMode;
 
+import static java.math.BigDecimal.valueOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class CarbohydrateCalculationTest {
@@ -34,7 +35,7 @@ public class CarbohydrateCalculationTest {
         var expected = JsonDataLoader.loadTable("/data/" + fixture + ".json");
 
         // Act
-        var results = calculator.BMRCalculate(age, "female", heightCm, weightKg, activity);
+        var results = calculator.BMRCalculate(age, "female", valueOf(heightCm), valueOf(weightKg), activity);
 
         // Assert
         assertThat(CalculatorTable.format(results)).isEqualTo(expected);
@@ -46,7 +47,7 @@ public class CarbohydrateCalculationTest {
         var calculator = new CarbohydrateCalculator(RoundingMode.DOWN);
 
         // Act
-        var results = calculator.BMRCalculate(40, "female", 162, 57, "Light");
+        var results = calculator.BMRCalculate(40, "female", valueOf(162), valueOf(57), "Light");
 
         // Assert
         assertThat(results.getFirst()).isEqualTo(new GoalResult("Weight Maintenance", 1679, 179, 246, 291, 335));

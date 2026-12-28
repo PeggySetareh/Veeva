@@ -1,7 +1,7 @@
 package com.veeva.tests;
 
 import com.veeva.pages.CarbohydrateCalculatorActions;
-import com.veeva.pages.CarbohydrateCalculatorActions.BmrFormula;
+import com.veeva.pages.CarbohydrateCalculatorActions.BMRFormula;
 import com.veeva.utils.CarbohydrateCalculator;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static java.math.BigDecimal.valueOf;
 import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Tests for Mifflin-St Jeor formula in the carbohydrate calculator.
@@ -34,7 +35,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
         actions = new CarbohydrateCalculatorActions(driver);
         actions.open();
         actions.selectMetricUnits();
-        actions.selectBmrFormula(BmrFormula.MIFFLIN_ST_JEOR);
+        actions.selectBMRFormula(BMRFormula.MIFFLIN_ST_JEOR);
     }
 
     @Override
@@ -105,6 +106,6 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
 
         String activityLevel = activity.split(":", 2)[0];
         var calculator = new CarbohydrateCalculator();
-        return CalculatorTable.format(calculator.BMRCalculate(age, gender, heightCm, weightKg, activityLevel));
+        return CalculatorTable.format(calculator.BMRCalculate(age, gender, valueOf(heightCm), valueOf(weightKg), activityLevel));
     }
 }

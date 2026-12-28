@@ -13,7 +13,7 @@ import java.util.List;
 
 public class CarbohydrateCalculatorActions {
 
-    public enum BmrFormula { MIFFLIN_ST_JEOR, KATCH_MCARDLE }
+    public enum BMRFormula { MIFFLIN_ST_JEOR, KATCH_MCARDLE }
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -60,7 +60,7 @@ public class CarbohydrateCalculatorActions {
         new Select(driver.findElement(CarbohydrateCalculatorPage.ACTIVITY_DROPDOWN)).selectByVisibleText(activity);
     }
 
-    public void selectBmrFormula(BmrFormula formula) {
+    public void selectBMRFormula(BMRFormula formula) {
         By option = switch (formula) {
             case MIFFLIN_ST_JEOR -> CarbohydrateCalculatorPage.MIFFLIN_ST_JEOR_OPTION;
             case KATCH_MCARDLE -> CarbohydrateCalculatorPage.KATCH_MCARDLE_OPTION;

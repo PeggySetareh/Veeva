@@ -24,10 +24,6 @@ public final class CarbohydrateCalculator {
         this.rounding = Objects.requireNonNull(rounding);
     }
 
-    public List<GoalResult> BMRCalculate(int age, String gender, int heightCm, int weightKg, String activityLevel) {
-        return BMRCalculate(age, gender, valueOf(heightCm), valueOf(weightKg), activityLevel);
-    }
-
     public List<GoalResult> BMRCalculate(int age, String gender, BigDecimal heightCm, BigDecimal weightKg, String activityLevel) {
         int genderOffset = switch (gender.strip().toLowerCase(Locale.ROOT)) {
             case "female" -> -161;
