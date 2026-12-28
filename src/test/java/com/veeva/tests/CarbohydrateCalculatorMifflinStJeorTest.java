@@ -43,6 +43,21 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     }
 
     @Test
+    public void shouldRejectHeightNegative10WhenCalculateIsClicked() {
+        // Arrange
+        fillForm(30, FEMALE, -10, 65, MODERATE_OPTION, null);
+        String expected = "Please provide positive height value.";
+
+        // Act
+        actions.clickCalculate();
+        String actual = actions.getValidationError();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+        assertThat(actions.isResultTableDisplayed()).isFalse();
+    }
+
+    @Test
     public void shouldShowAllowanceForModeratelyActiveFemale() {
         // Arrange
         var expected = arrangeCalculation(30, FEMALE, 165, 65, MODERATE_OPTION, null);
