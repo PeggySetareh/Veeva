@@ -26,7 +26,7 @@ public final class CarbohydrateCalculator {
     }
 
     /** Pass null for Mifflin-St Jeor or a body fat percentage (e.g. 22.5) for Katch-McArdle. */
-    public List<GoalResult> Calculate(int age, String gender, double heightCm, double weightKg,
+    public List<GoalResult> Calculate(double age, String gender, double heightCm, double weightKg,
                                       String activityLevel, BMRFormula formula, Double bodyFatPercentage) {
         double bmr = switch (formula) {
             case MIFFLIN_ST_JEOR -> mifflinStJeor(age, gender, heightCm, weightKg);
@@ -43,7 +43,7 @@ public final class CarbohydrateCalculator {
         );
     }
 
-    private static double mifflinStJeor(int age, String gender, double heightCm, double weightKg) {
+    private static double mifflinStJeor(double age, String gender, double heightCm, double weightKg) {
         int genderOffset = switch (gender.strip().toLowerCase(Locale.ROOT)) {
             case FEMALE -> -161;
             case MALE -> 5;

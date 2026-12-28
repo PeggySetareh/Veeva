@@ -10,6 +10,9 @@ public final class CarbohydrateCalculationConstants {
     public static final String SEDENTARY_OPTION = "Sedentary: little or no exercise";
     public static final String LIGHT_OPTION = "Light: exercise 1-3 times/week";
     public static final String MODERATE_OPTION = "Moderate: exercise 4-5 times/week";
+    public static final String ACTIVE_OPTION = "Active: daily exercise or intense exercise 3-4 times/week";
+    public static final String VERY_ACTIVE_OPTION = "Very Active: intense exercise 6-7 times/week";
+    public static final String EXTRA_ACTIVE_OPTION = "Extra Active: very intense exercise daily, or physical job";
 
     // Result table
     public static final List<String> RESULT_HEADERS = List.of(

@@ -36,7 +36,7 @@ public class CarbohydrateCalculatorActions {
         }
     }
 
-    public void enterAge(int age) {
+    public void enterAge(double age) {
         type(CarbohydrateCalculatorPage.AGE_INPUT, age);
     }
 
@@ -48,11 +48,11 @@ public class CarbohydrateCalculatorActions {
         }
     }
 
-    public void enterHeightCm(int height) {
+    public void enterHeightCm(double height) {
         type(CarbohydrateCalculatorPage.HEIGHT_INPUT, height);
     }
 
-    public void enterWeightKg(int weight) {
+    public void enterWeightKg(double weight) {
         type(CarbohydrateCalculatorPage.WEIGHT_INPUT, weight);
     }
 
@@ -110,9 +110,9 @@ public class CarbohydrateCalculatorActions {
                 .toList();
     }
 
-    private void type(By locator, int value) {
+    private void type(By locator, double value) {
         WebElement input = driver.findElement(locator);
         input.clear();
-        input.sendKeys(String.valueOf(value));
+        input.sendKeys(BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
     }
 }

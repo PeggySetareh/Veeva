@@ -2,7 +2,11 @@ package com.veeva.tests;
 
 import org.testng.annotations.Test;
 
+import com.veeva.constants.Constants.BMRFormula;
+
 import java.util.List;
+
+
 
 import static com.veeva.constants.CarbohydrateCalculationConstants.*;
 import static com.veeva.constants.Constants.*;
@@ -26,10 +30,10 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
         super(BMRFormula.KATCH_MCARDLE);
     }
 
-    @Test
-    public void shouldShowAllowanceFor15PercentBodyFat() {
+    @Test(description = "Test ID = CH-KMA-001")
+    public void verify_KatchMcArdle_ValidMetricUnitsInputs_Female() {
         // Arrange
-        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, 15.0);
+        var expected = arrangeCalculation(40, FEMALE, 162, 57, SEDENTARY_OPTION, 31.7);
 
         // Act
         actions.clickCalculate();
@@ -39,10 +43,10 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
         assertThat(actual).isEqualTo(expected);
     }
 
-    @Test
-    public void shouldShowAllowanceFor22Point5PercentBodyFat() {
+    @Test(description = "Test ID = CH-KMA-002")
+    public void verify_KatchMcArdle_ValidMetricUnitsInputs_Male() {
         // Arrange
-        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, 22.5);
+        var expected = arrangeCalculation(40, MALE, 162, 57, SEDENTARY_OPTION, 21.5);
 
         // Act
         actions.clickCalculate();
@@ -52,10 +56,23 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
         assertThat(actual).isEqualTo(expected);
     }
 
-    @Test
-    public void shouldShowAllowanceForFemaleWith22Point5PercentBodyFat() {
+    @Test(description = "Test ID = CH-KMA-008")
+    public void verify_KatchMcArdle_AgeChange_Female() {
         // Arrange
-        var expected = arrangeCalculation(45, FEMALE, 180, 80, SEDENTARY_OPTION, 22.5);
+        var expected = arrangeCalculation(20, FEMALE, 162, 57, EXTRA_ACTIVE_OPTION, 31.7);
+
+        // Act
+        actions.clickCalculate();
+        List<List<String>> actual = actions.getResultTable();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test(description = "Test ID = CH-KMA-013")
+    public void verify_KatchMcArdle_HeightChange_Male() {
+        // Arrange
+        var expected = arrangeCalculation(20, MALE, 172, 67, EXTRA_ACTIVE_OPTION, (double)20);
 
         // Act
         actions.clickCalculate();

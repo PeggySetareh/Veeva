@@ -2,6 +2,8 @@ package com.veeva.tests;
 
 import org.testng.annotations.Test;
 
+import com.veeva.constants.Constants.BMRFormula;
+
 import java.util.List;
 
 import static com.veeva.constants.CarbohydrateCalculationConstants.*;
@@ -27,10 +29,62 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
         super(BMRFormula.MIFFLIN_ST_JEOR);
     }
 
-    @Test
-    public void shouldRejectAge100WhenCalculateIsClicked() {
+    @Test(description = "Test ID = CH-MSJ-M-001")
+    public void verify_MifflinStJeor_ValidMetricUnitsInputs_Female() {
         // Arrange
-        fillForm(100, FEMALE, 165, 65, MODERATE_OPTION, null);
+        var expected = arrangeCalculation(40, FEMALE, 162, 57, SEDENTARY_OPTION, null);
+
+        // Act
+        actions.clickCalculate();
+        List<List<String>> actual = actions.getResultTable();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test(description = "Test ID = CH-MSJ-M-002")
+    public void verify_MifflinStJeor_ValidMetricUnitsInputs_Male() {
+        // Arrange
+        var expected = arrangeCalculation(40, MALE, 162, 57, SEDENTARY_OPTION, null);
+
+        // Act
+        actions.clickCalculate();
+        List<List<String>> actual = actions.getResultTable();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test(description = "Test ID = CH-MSJ-M-008")
+    public void verify_MifflinStJeor_AgeChange_Female() {
+        // Arrange
+        var expected = arrangeCalculation(20, FEMALE, 162, 57, EXTRA_ACTIVE_OPTION, null);
+
+        // Act
+        actions.clickCalculate();
+        List<List<String>> actual = actions.getResultTable();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test(description = "Test ID = CH-MSJ-M-011")
+    public void verify_MifflinStJeor_AgeChange_Male() {
+        // Arrange
+        var expected = arrangeCalculation(20.9, FEMALE, 172.8, 67.1, ACTIVE_OPTION, null);
+
+        // Act
+        actions.clickCalculate();
+        List<List<String>> actual = actions.getResultTable();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test(description = "Test ID = CH-MSJ-M-014")
+    public void verify_MifflinStJeor_InvalidAgeInputs() {
+        // Arrange
+        fillForm(100, FEMALE, 180, 60, EXTRA_ACTIVE_OPTION, null);
         String expected = "Please provide an age between 18 and 80.";
 
         // Act
@@ -42,10 +96,10 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
         assertThat(actions.isResultTableDisplayed()).isFalse();
     }
 
-    @Test
-    public void shouldRejectHeightNegative10WhenCalculateIsClicked() {
+    @Test(description = "Test ID = CH-MSJ-M-016")
+    public void verify_MifflinStJeor_InvalidHeightInputs() {
         // Arrange
-        fillForm(30, FEMALE, -10, 65, MODERATE_OPTION, null);
+        fillForm(25, FEMALE, -10, 65, MODERATE_OPTION, null);
         String expected = "Please provide positive height value.";
 
         // Act
@@ -55,57 +109,5 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
         // Assert
         assertThat(actual).isEqualTo(expected);
         assertThat(actions.isResultTableDisplayed()).isFalse();
-    }
-
-    @Test
-    public void shouldShowAllowanceForModeratelyActiveFemale() {
-        // Arrange
-        var expected = arrangeCalculation(30, FEMALE, 165, 65, MODERATE_OPTION, null);
-
-        // Act
-        actions.clickCalculate();
-        List<List<String>> actual = actions.getResultTable();
-
-        // Assert
-        assertThat(actual).isEqualTo(expected);
-    }
-
-    @Test
-    public void shouldShowAllowanceForModeratelyActiveMale() {
-        // Arrange
-        var expected = arrangeCalculation(30, MALE, 165, 65, MODERATE_OPTION, null);
-
-        // Act
-        actions.clickCalculate();
-        List<List<String>> actual = actions.getResultTable();
-
-        // Assert
-        assertThat(actual).isEqualTo(expected);
-    }
-
-    @Test
-    public void shouldShowAllowanceForLightlyActiveFemale() {
-        // Arrange
-        var expected = arrangeCalculation(40, FEMALE, 162, 57, LIGHT_OPTION, null);
-
-        // Act
-        actions.clickCalculate();
-        List<List<String>> actual = actions.getResultTable();
-
-        // Assert
-        assertThat(actual).isEqualTo(expected);
-    }
-
-    @Test
-    public void shouldShowAllowanceForSedentaryMale() {
-        // Arrange
-        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, null);
-
-        // Act
-        actions.clickCalculate();
-        List<List<String>> actual = actions.getResultTable();
-
-        // Assert
-        assertThat(actual).isEqualTo(expected);
     }
 }

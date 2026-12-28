@@ -36,7 +36,7 @@ public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
     }
 
     protected void fillForm(
-            int age, String gender, int heightCm, int weightKg, String activity, Double bodyFatPercentage) {
+            double age, String gender, double heightCm, double weightKg, String activity, Double bodyFatPercentage) {
         actions.enterAge(age);
         actions.selectGender(gender);
         actions.enterHeightCm(heightCm);
@@ -48,7 +48,7 @@ public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
     }
 
     protected List<List<String>> arrangeCalculation(
-            int age, String gender, int heightCm, int weightKg, String activity, Double bodyFatPercentage) {
+            double age, String gender, double heightCm, double weightKg, String activity, Double bodyFatPercentage) {
         fillForm(age, gender, heightCm, weightKg, activity, bodyFatPercentage);
 
         String activityLevel = activity.split(ACTIVITY_SEPARATOR, 2)[0];
