@@ -6,6 +6,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import static com.veeva.constants.Constants.*;
+
 public abstract class BaseTest {
 
     protected WebDriver driver;

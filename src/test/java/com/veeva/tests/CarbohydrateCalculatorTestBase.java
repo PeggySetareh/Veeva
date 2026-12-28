@@ -1,12 +1,14 @@
 package com.veeva.tests;
 
 import com.veeva.pages.CarbohydrateCalculatorActions;
-import com.veeva.utils.BMRFormula;
 import com.veeva.utils.CarbohydrateCalculator;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
 import java.util.List;
+
+import static com.veeva.constants.CarbohydrateCalculationConstants.*;
+import static com.veeva.constants.Constants.*;
 
 public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
 
@@ -44,7 +46,7 @@ public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
             actions.enterBodyFatPercentage(bodyFatPercentage);
         }
 
-        String activityLevel = activity.split(":", 2)[0];
+        String activityLevel = activity.split(ACTIVITY_SEPARATOR, 2)[0];
         var calculator = new CarbohydrateCalculator();
         return CalculatorTable.format(calculator.Calculate(
                 age, gender, heightCm, weightKg, activityLevel, formula, bodyFatPercentage));

@@ -75,8 +75,9 @@ src/main/java/com/veeva/pages/
   CarbohydrateCalculatorPage.java         Page URL and element locators
 src/test/java/com/veeva/pages/
   CarbohydrateCalculatorActions.java      Browser interactions, waits and result extraction
-src/test/java/com/veeva/utils/
-  BMRFormula.java                         BMR formula options
+src/test/java/com/veeva/constants/
+  Constants.java                          BMR formulas, calculator values and shared settings
+  CarbohydrateCalculationConstants.java   Test fixtures, activity options and result formatting
 src/test/java/com/veeva/tests/
   BaseTest.java                           Starts and closes the browser
   CarbohydrateCalculatorMifflinStJeorTest.java         The test case
@@ -87,15 +88,17 @@ src/test/java/com/veeva/tests/
 The test in `CarbohydrateCalculatorMifflinStJeorTest.java` runs for both `"female"` and `"male"`. It uses the same age, gender, height, weight and activity for the form and the independent Mifflin-St Jeor calculation. `CalculatorTable` formats the five numeric rows for comparison with the website.
 
 ```java
+import static com.veeva.constants.Constants.*;
+
 var results = new CarbohydrateCalculator().Calculate(
-        40, "female", 162, 57, "Sedentary", BMRFormula.MIFFLIN_ST_JEOR, null);
+        40, FEMALE, 162, 57, SEDENTARY, BMRFormula.MIFFLIN_ST_JEOR, null);
 ```
 
 For Katch-McArdle, pass the body fat percentage as the final argument. For example, 22.5% body fat at 80 kg gives 62 kg of lean mass.
 
 ```java
 var results = new CarbohydrateCalculator().Calculate(
-        40, "female", 162, 80, "Sedentary",
+        40, FEMALE, 162, 80, SEDENTARY,
         BMRFormula.KATCH_MCARDLE, 22.5);
 ```
 

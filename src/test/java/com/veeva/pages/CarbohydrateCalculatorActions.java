@@ -1,6 +1,5 @@
 package com.veeva.pages;
 
-import com.veeva.utils.BMRFormula;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -11,6 +10,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
+
+import static com.veeva.constants.Constants.*;
 
 public class CarbohydrateCalculatorActions {
 
@@ -41,8 +42,8 @@ public class CarbohydrateCalculatorActions {
 
     public void selectGender(String gender) {
         switch (gender.toLowerCase()) {
-            case "male" -> driver.findElement(CarbohydrateCalculatorPage.MALE_OPTION).click();
-            case "female" -> driver.findElement(CarbohydrateCalculatorPage.FEMALE_OPTION).click();
+            case MALE -> driver.findElement(CarbohydrateCalculatorPage.MALE_OPTION).click();
+            case FEMALE -> driver.findElement(CarbohydrateCalculatorPage.FEMALE_OPTION).click();
             default -> throw new IllegalArgumentException("Unknown gender: " + gender);
         }
     }

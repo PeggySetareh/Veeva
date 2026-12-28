@@ -1,10 +1,11 @@
 package com.veeva.tests;
 
-import com.veeva.utils.BMRFormula;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static com.veeva.constants.CarbohydrateCalculationConstants.*;
+import static com.veeva.constants.Constants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -28,7 +29,7 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
     @Test
     public void shouldShowAllowanceFor15PercentBodyFat() {
         // Arrange
-        var expected = arrangeCalculation(45, "male", 180, 80, "Sedentary: little or no exercise", 15.0);
+        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, 15.0);
 
         // Act
         actions.clickCalculate();
@@ -41,7 +42,7 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
     @Test
     public void shouldShowAllowanceFor22Point5PercentBodyFat() {
         // Arrange
-        var expected = arrangeCalculation(45, "male", 180, 80, "Sedentary: little or no exercise", 22.5);
+        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, 22.5);
 
         // Act
         actions.clickCalculate();
@@ -54,7 +55,7 @@ public class CarbohydrateCalculatorKatchMcArdleTest extends CarbohydrateCalculat
     @Test
     public void shouldShowAllowanceForFemaleWith22Point5PercentBodyFat() {
         // Arrange
-        var expected = arrangeCalculation(45, "female", 180, 80, "Sedentary: little or no exercise", 22.5);
+        var expected = arrangeCalculation(45, FEMALE, 180, 80, SEDENTARY_OPTION, 22.5);
 
         // Act
         actions.clickCalculate();

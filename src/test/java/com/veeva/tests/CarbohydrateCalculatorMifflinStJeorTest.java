@@ -1,10 +1,11 @@
 package com.veeva.tests;
 
-import com.veeva.utils.BMRFormula;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static com.veeva.constants.CarbohydrateCalculationConstants.*;
+import static com.veeva.constants.Constants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -29,7 +30,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     @Test
     public void shouldShowAllowanceForModeratelyActiveFemale() {
         // Arrange
-        var expected = arrangeCalculation(30, "female", 165, 65, "Moderate: exercise 4-5 times/week", null);
+        var expected = arrangeCalculation(30, FEMALE, 165, 65, MODERATE_OPTION, null);
 
         // Act
         actions.clickCalculate();
@@ -42,7 +43,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     @Test
     public void shouldShowAllowanceForModeratelyActiveMale() {
         // Arrange
-        var expected = arrangeCalculation(30, "male", 165, 65, "Moderate: exercise 4-5 times/week", null);
+        var expected = arrangeCalculation(30, MALE, 165, 65, MODERATE_OPTION, null);
 
         // Act
         actions.clickCalculate();
@@ -55,7 +56,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     @Test
     public void shouldShowAllowanceForLightlyActiveFemale() {
         // Arrange
-        var expected = arrangeCalculation(40, "female", 162, 57, "Light: exercise 1-3 times/week", null);
+        var expected = arrangeCalculation(40, FEMALE, 162, 57, LIGHT_OPTION, null);
 
         // Act
         actions.clickCalculate();
@@ -68,7 +69,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     @Test
     public void shouldShowAllowanceForSedentaryMale() {
         // Arrange
-        var expected = arrangeCalculation(45, "male", 180, 80, "Sedentary: little or no exercise", null);
+        var expected = arrangeCalculation(45, MALE, 180, 80, SEDENTARY_OPTION, null);
 
         // Act
         actions.clickCalculate();

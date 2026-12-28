@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
+import static com.veeva.constants.Constants.*;
+
 /** Test reference using observed calculator factors and offsets. */
 public final class CarbohydrateCalculator {
     private static final double KCAL_PER_GRAM = 3.75;
@@ -33,18 +35,18 @@ public final class CarbohydrateCalculator {
         double maintenance = bmr * activityFactor(activityLevel);
 
         return List.of(
-                row("Weight Maintenance", maintenance),
-                row("Lose 0.5 kg/week", maintenance - 500),
-                row("Lose 1 kg/week", maintenance - 1000),
-                row("Gain 0.5 kg/week", maintenance + 500),
-                row("Gain 1 kg/week", maintenance + 1000)
+                row(WEIGHT_MAINTENANCE, maintenance),
+                row(LOSE_HALF_KG, maintenance - 500),
+                row(LOSE_ONE_KG, maintenance - 1000),
+                row(GAIN_HALF_KG, maintenance + 500),
+                row(GAIN_ONE_KG, maintenance + 1000)
         );
     }
 
     private static double mifflinStJeor(int age, String gender, double heightCm, double weightKg) {
         int genderOffset = switch (gender.strip().toLowerCase(Locale.ROOT)) {
-            case "female" -> -161;
-            case "male" -> 5;
+            case FEMALE -> -161;
+            case MALE -> 5;
             default -> throw new IllegalArgumentException("Unknown gender: " + gender);
         };
         return 10 * weightKg + 6.25 * heightCm - 5 * age + genderOffset;
@@ -61,12 +63,12 @@ public final class CarbohydrateCalculator {
 
     private static double activityFactor(String activityLevel) {
         return switch (activityLevel.strip().toLowerCase(Locale.ROOT)) {
-            case "sedentary" -> 1.2;
-            case "light" -> 1.375;
-            case "moderate" -> 1.465;
-            case "active" -> 1.55;
-            case "very active" -> 1.725;
-            case "extra active" -> 1.9;
+            case SEDENTARY -> 1.2;
+            case LIGHT -> 1.375;
+            case MODERATE -> 1.465;
+            case ACTIVE -> 1.55;
+            case VERY_ACTIVE -> 1.725;
+            case EXTRA_ACTIVE -> 1.9;
             default -> throw new IllegalArgumentException("Unknown activity level: " + activityLevel);
         };
     }
