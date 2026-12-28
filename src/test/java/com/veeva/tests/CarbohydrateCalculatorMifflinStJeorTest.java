@@ -1,16 +1,12 @@
 package com.veeva.tests;
 
-import com.veeva.pages.CarbohydrateCalculatorActions;
 import com.veeva.utils.BMRFormula;
-import com.veeva.utils.CarbohydrateCalculator;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
-import static java.math.BigDecimal.valueOf;
 import static org.assertj.core.api.Assertions.assertThat;
+
 /**
  * Tests for Mifflin-St Jeor formula in the carbohydrate calculator.
  * For female: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years) − 161
@@ -24,31 +20,16 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Extra active: very intense exercise daily, or physical job = 1.9
  * Daily calorie needs = BMR × activity factor
  */
-public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
+public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalculatorTestBase {
 
-    private static final BMRFormula MIFFLIN_ST_JEOR_FORMULA = BMRFormula.MIFFLIN_ST_JEOR;
-    private CarbohydrateCalculatorActions actions;
-
-    @Override
-    @BeforeClass
-    public void setUp() {
-        super.setUp();
-        actions = new CarbohydrateCalculatorActions(driver);
-        actions.open();
-        actions.selectMetricUnits();
-        actions.selectBMRFormula(MIFFLIN_ST_JEOR_FORMULA);
-    }
-
-    @Override
-    @AfterClass(alwaysRun = true)
-    public void tearDown() {
-        super.tearDown();
+    public CarbohydrateCalculatorMifflinStJeorTest() {
+        super(BMRFormula.MIFFLIN_ST_JEOR);
     }
 
     @Test
     public void shouldShowAllowanceForModeratelyActiveFemale() {
         // Arrange
-        var expected = arrangeCalculation(30, "female", 165, 65, "Moderate: exercise 4-5 times/week");
+        var expected = arrangeCalculation(30, "female", 165, 65, "Moderate: exercise 4-5 times/week", null);
 
         // Act
         actions.clickCalculate();
@@ -61,7 +42,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
     @Test
     public void shouldShowAllowanceForModeratelyActiveMale() {
         // Arrange
-        var expected = arrangeCalculation(30, "male", 165, 65, "Moderate: exercise 4-5 times/week");
+        var expected = arrangeCalculation(30, "male", 165, 65, "Moderate: exercise 4-5 times/week", null);
 
         // Act
         actions.clickCalculate();
@@ -74,7 +55,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
     @Test
     public void shouldShowAllowanceForLightlyActiveFemale() {
         // Arrange
-        var expected = arrangeCalculation(40, "female", 162, 57, "Light: exercise 1-3 times/week");
+        var expected = arrangeCalculation(40, "female", 162, 57, "Light: exercise 1-3 times/week", null);
 
         // Act
         actions.clickCalculate();
@@ -87,7 +68,7 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
     @Test
     public void shouldShowAllowanceForSedentaryMale() {
         // Arrange
-        var expected = arrangeCalculation(45, "male", 180, 80, "Sedentary: little or no exercise");
+        var expected = arrangeCalculation(45, "male", 180, 80, "Sedentary: little or no exercise", null);
 
         // Act
         actions.clickCalculate();
@@ -95,19 +76,5 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends BaseTest {
 
         // Assert
         assertThat(actual).isEqualTo(expected);
-    }
-
-    private List<List<String>> arrangeCalculation(
-            int age, String gender, int heightCm, int weightKg, String activity) {
-        actions.enterAge(age);
-        actions.selectGender(gender);
-        actions.enterHeightCm(heightCm);
-        actions.enterWeightKg(weightKg);
-        actions.selectActivity(activity);
-
-        String activityLevel = activity.split(":", 2)[0];
-        var calculator = new CarbohydrateCalculator();
-        return CalculatorTable.format(calculator.Calculate(
-                age, gender, valueOf(heightCm), valueOf(weightKg), activityLevel, MIFFLIN_ST_JEOR_FORMULA, null));
     }
 }
