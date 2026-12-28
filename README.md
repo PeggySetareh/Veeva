@@ -88,18 +88,18 @@ The test in `CarbohydrateCalculatorMifflinStJeorTest.java` runs for both `"femal
 
 ```java
 var results = new CarbohydrateCalculator().Calculate(
-        40, "female", BigDecimal.valueOf(162), BigDecimal.valueOf(57), "Sedentary", BMRFormula.MIFFLIN_ST_JEOR, null);
+        40, "female", 162, 57, "Sedentary", BMRFormula.MIFFLIN_ST_JEOR, null);
 ```
 
 For Katch-McArdle, pass the body fat percentage as the final argument. For example, 22.5% body fat at 80 kg gives 62 kg of lean mass.
 
 ```java
 var results = new CarbohydrateCalculator().Calculate(
-        40, "female", BigDecimal.valueOf(162), BigDecimal.valueOf(80), "Sedentary",
-        BMRFormula.KATCH_MCARDLE, BigDecimal.valueOf(22.5));
+        40, "female", 162, 80, "Sedentary",
+        BMRFormula.KATCH_MCARDLE, 22.5);
 ```
 
-The helper uses exact decimal arithmetic until each final cell. The default is `RoundingMode.HALF_UP` because the exact tie rule is unconfirmed. Pass another mode to the constructor to change it. Activity factors, goal offsets and 3.75 kcal/g are observed testing assumptions.
+The helper uses `double` arithmetic and rounds each cell independently from the unrounded goal calories. The default is `RoundingMode.HALF_UP` because the exact tie rule is unconfirmed. Pass another mode to the constructor to change it. Activity factors, goal offsets and 3.75 kcal/g are observed testing assumptions.
 
 Run `mvn test -Dtest=CarbohydrateCalculationTest` for offline checks against fixed tables in `src/test/resources/data`. The Light, Moderate and Active fixtures follow the earlier browser observations for nine gram values that differed from the sample notes.
 

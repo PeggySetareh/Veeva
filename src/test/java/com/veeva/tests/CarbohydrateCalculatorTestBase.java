@@ -8,8 +8,6 @@ import org.testng.annotations.BeforeClass;
 
 import java.util.List;
 
-import static java.math.BigDecimal.valueOf;
-
 public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
 
     private final BMRFormula formula;
@@ -49,7 +47,6 @@ public abstract class CarbohydrateCalculatorTestBase extends BaseTest {
         String activityLevel = activity.split(":", 2)[0];
         var calculator = new CarbohydrateCalculator();
         return CalculatorTable.format(calculator.Calculate(
-                age, gender, valueOf(heightCm), valueOf(weightKg), activityLevel,
-                formula, bodyFatPercentage == null ? null : valueOf(bodyFatPercentage)));
+                age, gender, heightCm, weightKg, activityLevel, formula, bodyFatPercentage));
     }
 }
