@@ -90,6 +90,16 @@ public class CarbohydrateCalculatorActions {
         wait.until(ExpectedConditions.stalenessOf(button));
     }
 
+    public String getValidationError() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(CarbohydrateCalculatorPage.VALIDATION_ERROR))
+                .getText();
+    }
+
+    public boolean isResultTableDisplayed() {
+        return driver.findElements(CarbohydrateCalculatorPage.RESULT_TABLE).stream()
+                .anyMatch(WebElement::isDisplayed);
+    }
+
     /** Returns every row of the result table, header included, as a list of cell texts. */
     public List<List<String>> getResultTable() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(CarbohydrateCalculatorPage.RESULT_TABLE))

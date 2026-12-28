@@ -28,6 +28,21 @@ public class CarbohydrateCalculatorMifflinStJeorTest extends CarbohydrateCalcula
     }
 
     @Test
+    public void shouldRejectAge100WhenCalculateIsClicked() {
+        // Arrange
+        fillForm(100, FEMALE, 165, 65, MODERATE_OPTION, null);
+        String expected = "Please provide an age between 18 and 80.";
+
+        // Act
+        actions.clickCalculate();
+        String actual = actions.getValidationError();
+
+        // Assert
+        assertThat(actual).isEqualTo(expected);
+        assertThat(actions.isResultTableDisplayed()).isFalse();
+    }
+
+    @Test
     public void shouldShowAllowanceForModeratelyActiveFemale() {
         // Arrange
         var expected = arrangeCalculation(30, FEMALE, 165, 65, MODERATE_OPTION, null);

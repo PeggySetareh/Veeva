@@ -19,6 +19,7 @@ public final class CarbohydrateCalculatorPage {
     static final By BODY_FAT_PERCENTAGE_INPUT = By.name("cfatpct");
     static final By FORMULA_RADIO = By.cssSelector("input[name='cformula']");
     static final By CALCULATE_BUTTON = By.cssSelector("input[value='Calculate']");
+    static final By VALIDATION_ERROR = By.cssSelector("#content font[color='red']");
     static final By RESULT_TABLE = By.cssSelector("h2.h2result ~ table.cinfoT");
     static final By RESULT_ROW = By.tagName("tr");
     static final By RESULT_CELL = By.tagName("td");
