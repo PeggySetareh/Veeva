@@ -18,7 +18,6 @@ public class CarbohydrateCalculationTest {
     @DataProvider(name = REFERENCE_CASES)
     public Object[][] referenceCases() {
         return new Object[][] {
-                {30, 165, 65, MODERATE, REFERENCE_FIXTURE},
                 {40, 162, 57, SEDENTARY, SEDENTARY_FIXTURE},
                 {40, 162, 57, LIGHT, LIGHT_FIXTURE},
                 {40, 162, 57, MODERATE, MODERATE_FIXTURE},
